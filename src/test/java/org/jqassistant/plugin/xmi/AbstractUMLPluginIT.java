@@ -1,17 +1,16 @@
 package org.jqassistant.plugin.xmi;
 
 import java.io.File;
-import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
+import com.buschmais.jqassistant.core.store.api.model.Descriptor;
 import com.buschmais.jqassistant.core.test.plugin.AbstractPluginIT;
-import com.buschmais.jqassistant.plugin.common.api.model.NamedDescriptor;
+import com.buschmais.jqassistant.plugin.xml.api.model.XmlFileDescriptor;
+
 import org.junit.jupiter.api.BeforeEach;
 
 import static com.buschmais.jqassistant.core.scanner.api.DefaultScope.NONE;
-import static java.util.stream.Collectors.toList;
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Abstract base class for ITs using the XMI file "uml-elements.xmi".
@@ -22,9 +21,7 @@ abstract class AbstractUMLPluginIT extends AbstractPluginIT {
 
     @Override
     protected Map<String, Object> getScannerProperties() {
-        Map<String, Object> map = new HashMap<>();
-        map.put("xml.file.include", "/uml-elements.xmi");
-        return map;
+        return Map.of("xml.file.include", "**.xmi");
     }
 
     /**
@@ -33,11 +30,8 @@ abstract class AbstractUMLPluginIT extends AbstractPluginIT {
     @BeforeEach
     void scan() {
         File xmiFile = new File(getClassesDirectory(AbstractUMLPluginIT.class), UML_ELEMENTS_XMI_FILE);
-        getScanner().scan(xmiFile, UML_ELEMENTS_XMI_FILE, NONE);
+        Descriptor descriptor = getScanner().scan(xmiFile, UML_ELEMENTS_XMI_FILE, NONE);
+        assertThat(descriptor).isNotNull()
+                .isInstanceOf(XmlFileDescriptor.class);
     }
-
-    protected List<String> toNames(List<? extends NamedDescriptor> elements) {
-        return elements.stream().map(NamedDescriptor::getName).collect(toList());
-    }
-
 }
