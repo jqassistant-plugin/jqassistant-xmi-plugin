@@ -1,12 +1,13 @@
 package org.jqassistant.plugin.xmi;
 
+import java.util.List;
+
 import com.buschmais.jqassistant.core.report.api.model.Result;
 import com.buschmais.jqassistant.core.rule.api.model.Concept;
 import com.buschmais.jqassistant.core.rule.api.model.RuleException;
 import com.buschmais.jqassistant.core.store.api.model.Descriptor;
-import org.junit.jupiter.api.Test;
 
-import java.util.List;
+import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
